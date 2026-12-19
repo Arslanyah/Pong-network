@@ -11,12 +11,15 @@ jobs:
           name: Install build dependencies
           command: |
             brew install python@3.12
-            /opt/homebrew/bin/python3.12 -m pip install --upgrade pip
-            /opt/homebrew/bin/python3.12 -m pip install -r requirements.txt pyinstaller
+            /opt/homebrew/bin/python3.12 -m venv .venv
+            source .venv/bin/activate
+            python -m pip install --upgrade pip
+            python -m pip install -r requirements.txt pyinstaller
       - run:
           name: Build macOS Apple Silicon app
           command: |
-            /opt/homebrew/bin/python3.12 -m PyInstaller --windowed --onedir --name NetworkPong pong.py
+            source .venv/bin/activate
+            python -m PyInstaller --windowed --onedir --name NetworkPong pong.py
             ditto -c -k --sequesterRsrc --keepParent dist/NetworkPong.app NetworkPong-mac-arm64.zip
       - store_artifacts:
           path: NetworkPong-mac-arm64.zip
