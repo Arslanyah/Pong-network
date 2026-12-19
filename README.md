@@ -2,6 +2,13 @@
 
 A two-player Pong game over a local network, made with Python and Pygame.
 
+## v2
+
+- First player to 8 wins.
+- Every 3 seconds paddles become smaller and the ball becomes faster.
+- Redesigned neon field and win screen.
+- Improved non-blocking TCP connection handling.
+
 ## Requirements
 
 Python 3.12 and Pygame:
